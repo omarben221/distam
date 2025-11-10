@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISTAM - Votre partenaire en solutions lumineuses innovantes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de couleurs et polices */
+        :root {
+            --primary-blue: #0066cc;
+            --primary-orange: #ff6600;
+            --dark-blue: #004d99;
+            --light-blue: #e6f2ff;
+            --dark-orange: #cc5200;
+            --light-orange: #fff0e6;
+            --dark: #333333;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --glow: 0 0 15px rgba(0, 102, 204, 0.5);
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-orange);
+            transform: translateY(-3px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header et Navigation */
+        header {
+            background-color: transparent;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(0px);
+        }
+
+        header.scrolled {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        header.scrolled .logo h1 {
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo span {
+            color: var(--primary-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+            color: var(--white);
+        }
+
+        header.scrolled .nav-links a {
+            color: var(--dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        header.scrolled .hamburger {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-orange) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* SECTION QUI SOMMES-NOUS REPENSÉE */
+        .about {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 204, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 102, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateX(10px);
+            background: var(--white);
+            box-shadow: 0 10px 25px rgba(0,102,204,0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: rotate(15deg) scale(1.1);
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+        }
+
+        .feature-text h4 {
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .feature-text p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* GRILLE DE PHOTOS FUTURISTE */
+        .about-photos {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            position: relative;
+        }
+
+        .photo-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .photo-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0,102,204,0.1) 0%, 
+                rgba(255,102,0,0.1) 100%);
+            z-index: 2;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .photo-container:hover::before {
+            opacity: 1;
+        }
+
+        .photo-container::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--primary-blue), 
+                var(--primary-orange), 
+                var(--primary-blue));
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .photo-container:hover::after {
+            opacity: 1;
+            animation: borderGlow 2s ease-in-out infinite;
+        }
+
+        .photo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            filter: brightness(0.9);
+        }
+
+        .photo-container:hover .photo-img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(1.1);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--white);
+            transform: translateY(100%);
+            transition: var(--transition);
+            z-index: 3;
+        }
+
+        .photo-container:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        .photo-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary-orange);
+        }
+
+        .photo-desc {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Animations spécifiques pour chaque photo */
+        .photo-container:nth-child(1) {
+            animation: floatPhoto 6s ease-in-out infinite;
+        }
+
+        .photo-container:nth-child(2) {
+            animation: floatPhoto 6s ease-in-out infinite 1.5s;
+        }
+
+        .photo-container:nth-child(3) {
+            animation: floatPhoto 6s ease-in-out infinite 3s;
+        }
+
+        .photo-container:nth-child(4) {
+            animation: floatPhoto 6s ease-in-out infinite 4.5s;
+        }
+
+        /* SECTION NOS VALEURS AVEC CERCLES EN ARC FUTURISTES */
+        .values {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 50%, var(--dark-blue) 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .values::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%);
+            animation: backgroundShift 8s ease-in-out infinite;
+        }
+
+        .values .section-title h2 {
+            color: var(--white);
+            font-size: 42px;
+        }
+
+        .values .section-title p {
+            color: rgba(255,255,255,0.8);
+            font-size: 18px;
+        }
+
+        .values .section-title h2::after {
+            background: linear-gradient(to right, var(--white), var(--primary-blue));
+        }
+
+        /* CERCLES EN ARC ÉLÉGANTS - MODIFICATIONS */
+        .arcs-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 60px;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .arc-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        /* Cercles du milieu surélevés */
+        .arc-item:nth-child(2),
+        .arc-item:nth-child(3) {
+            margin-bottom: 40px;
+        }
+
+        .arc-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin-bottom: 25px;
+        }
+
+        .arc-circle {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .arc-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--white) 0deg,
+                var(--white) 270deg,
+                transparent 270deg,
+                transparent 360deg
+            );
+            /* Amélioration pour éviter les pixels */
+            mask: radial-gradient(circle, transparent 54%, black 55%);
+            -webkit-mask: radial-gradient(circle, transparent 54%, black 55%);
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                inset 0 0 0 2px rgba(255,255,255,0.1),
+                0 0 0 2px rgba(255,255,255,0.05);
+            /* Anti-aliasing amélioré */
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .arc-glow {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--white),
+                var(--primary-blue),
+                var(--white)
+            );
+            opacity: 0;
+            transition: var(--transition);
+            filter: blur(12px);
+            z-index: -1;
+        }
+
+        .arc-item:hover .arc-glow {
+            opacity: 0.4;
+            animation: rotate 3s linear infinite;
+        }
+
+        .arc-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 3;
+        }
+
+        .arc-number {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--white), var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            transition: var(--transition);
+        }
+
+        .arc-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.9);
+            transition: var(--transition);
+        }
+
+        /* Points de connexion entre les cercles */
+        .arc-connector {
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.3), 
+                transparent);
+            z-index: 1;
+        }
+
+        .arc-item:nth-child(1) .arc-connector { right: -60px; }
+        .arc-item:nth-child(2) .arc-connector { right: -60px; }
+        .arc-item:nth-child(3) .arc-connector { right: -60px; }
+
+        /* Effets au survol */
+        .arc-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .arc-item:hover .arc-bg {
+            transform: scale(1.05);
+            box-shadow: 
+                inset 0 0 0 2px rgba(255,255,255,0.2),
+                0 0 30px rgba(255,255,255,0.4);
+        }
+
+        .arc-item:hover .arc-number {
+            transform: scale(1.1);
+            text-shadow: 0 0 30px rgba(255,255,255,0.6);
+        }
+
+        .arc-item:hover .arc-label {
+            color: var(--white);
+            letter-spacing: 3px;
+        }
+
+        /* Indicateur de progression animé */
+        .arc-progress {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-blue), var(--white));
+            transition: width 0.6s ease;
+        }
+
+        .arc-item:hover .arc-progress {
+            width: 80px;
+        }
+
+        /* CARTES DES VALEURS FUTURISTES */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, 
+                rgba(255,255,255,0.1) 0%, 
+                rgba(255,255,255,0.05) 100%);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.1), 
+                transparent);
+            transition: left 0.8s ease;
+        }
+
+        .value-card:hover::before {
+            left: 100%;
+        }
+
+        .value-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, 
+                transparent, 
+                var(--white), 
+                transparent);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .value-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                0 0 80px rgba(255,255,255,0.2);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 25px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .value-icon-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 20px;
+            transform: rotate(45deg);
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(0,102,204,0.3);
+        }
+
+        .value-icon i {
+            position: relative;
+            z-index: 2;
+            font-size: 28px;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .value-card:hover .value-icon-bg {
+            transform: rotate(135deg) scale(1.1);
+            background: linear-gradient(135deg, var(--white), var(--primary-blue));
+        }
+
+        .value-card:hover .value-icon i {
+            transform: scale(1.2) rotate(-90deg);
+            color: var(--primary-blue);
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--white);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .value-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* PARTICULES FLOTTANTES */
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .particle:nth-child(1) { width: 8px; height: 8px; top: 20%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 12px; height: 12px; top: 60%; left: 80%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 6px; height: 6px; top: 80%; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 10px; height: 10px; top: 30%; left: 90%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 8px; height: 8px; top: 70%; left: 5%; animation-delay: 4s; }
+
+        /* Section Défilement Simple - SANS ESPACE */
+        .simple-slider {
+            height: 50vh;
+            position: relative;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Section Nos Produits avec fond */
+        .products {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 204, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 102, 0, 0.05) 0%, transparent 50%);
+        }
+
+        .products .section-title h2 {
+            color: var(--primary-blue);
+        }
+
+        .products .section-title p {
+            color: #666;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: visible !important;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            margin: 20px;
+            will-change: transform, height;
+        }
+
+        .product-card:hover {
+            height: 450px;
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 102, 204, 0.4);
+            z-index: 10;
+        }
+
+        /* SUPPRESSION DE L'EFFET QUI VA ET VIENT */
+        .product-card::before {
+            display: none;
+        }
+
+        .product-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: all 0.4s ease 0.1s;
+            z-index: 2;
+            position: relative;
+        }
+
+        .product-icon-container {
+            position: absolute;
+            top: -50px;
+            right: -40px;
+            width: 140px;
+            height: 140px;
+            z-index: 20;
+            transition: all 0.4s ease;
+            will-change: transform;
+        }
+
+        .product-icon {
+            width: 160%;
+            height: 160%;
+            object-fit: contain;
+            filter: brightness(0.7) grayscale(0.4);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform, filter;
+        }
+
+        /* SEULEMENT AU SURVOL l'image s'allume */
+        .product-card:hover .product-icon {
+            filter: brightness(1.4) grayscale(0) drop-shadow(0 0 30px rgba(255, 255, 255, 1));
+            transform: scale(1.15);
+        }
+
+        .product-text {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            transition: all 0.4s ease;
+        }
+
+        .product-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            text-align: left;
+            transition: all 0.4s ease;
+            opacity: 1;
+            transform: translateY(0);
+            margin-bottom: 0;
+            padding-bottom: 10px;
+        }
+
+        /* Suppression de la description */
+        .product-description {
+            display: none;
+        }
+
+        .product-card:hover .product-title {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: all 0.5s ease 0.2s;
+            border-radius: 15px;
+            overflow: hidden;
+            will-change: transform, opacity;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            transition: all 0.5s ease 0.3s;
+            z-index: 1;
+        }
+
+        .product-card:hover .product-image::after {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-card:hover .product-image {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(0);
+            transition: all 0.5s ease 0.3s;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            background: transparent;
+            will-change: transform, opacity;
+            z-index: 3;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .overlay-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            transform: translateY(0);
+            transition: all 0.4s ease 0.4s;
+            opacity: 1;
+        }
+
+        .product-card:hover .overlay-title {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* NOUVEAU BOUTON PLUS ÉLÉGANT */
+        .btn-view {
+            background-color: transparent;
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease 0.5s;
+            border: 1.5px solid var(--white);
+            font-size: 15px;
+            cursor: pointer;
+            transform: translateY(0);
+            opacity: 0;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            z-index: 4;
+        }
+
+        .btn-view::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .product-card:hover .btn-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .btn-view:hover {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border-color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-view:hover::before {
+            left: 100%;
+        }
+
+        /* Section Contact - VERSION SIMPLIFIÉE */
+        .contact {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 204, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 102, 0, 0.05) 0%, transparent 50%);
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            flex: 1;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            min-height: 600px;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .contact-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .contact-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            color: var(--white);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .contact-overlay h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .contact-detail:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .contact-detail:hover i {
+            transform: scale(1.1);
+            background: var(--primary-orange);
+        }
+
+        .contact-text h4 {
+            color: var(--white);
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .contact-text p {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .contact-form {
+            flex: 1;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Footer - VERSION SIMPLIFIÉE */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-logo span {
+            color: var(--primary-orange);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        /* ANIMATIONS AVANCÉES */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-10px) translateX(-10px);
+                opacity: 0.8;
+            }
+            75% {
+                transform: translateY(-15px) translateX(15px);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                transform: translateX(0) translateY(0);
+            }
+            25% {
+                transform: translateX(-10px) translateY(-5px);
+            }
+            50% {
+                transform: translateX(5px) translateY(10px);
+            }
+            75% {
+                transform: translateX(-5px) translateY(5px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes floatPhoto {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+            66% {
+                transform: translateY(5px) rotate(-1deg);
+            }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .arcs-container {
+                gap: 40px;
+            }
+
+            .arc-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+
+            .about-content {
+                gap: 60px;
+            }
+
+            .contact-container {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .arcs-container {
+                gap: 30px;
+                flex-wrap: wrap;
+            }
+
+            .arc-wrapper {
+                width: 140px;
+                height: 140px;
+            }
+
+            .arc-number {
+                font-size: 32px;
+            }
+
+            .about-photos {
+                order: -1;
+                margin-bottom: 40px;
+            }
+
+            .arc-connector {
+                display: none;
+            }
+
+            .contact-info {
+                order: 2;
+                min-height: 400px;
+            }
+
+            .contact-form {
+                order: 1;
+                margin-bottom: 40px;
+            }
+
+            .contact-overlay {
+                padding: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            /* Adaptation responsive pour les cercles surélevés */
+            .arc-item:nth-child(2),
+            .arc-item:nth-child(3) {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links a {
+                color: var(--dark);
+                font-size: 18px;
+                padding: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .product-card {
+                height: 250px;
+                margin: 15px;
+            }
+
+            .product-card:hover {
+                height: 400px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .arcs-container {
+                gap: 20px;
+            }
+
+            .arc-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+
+            .arc-number {
+                font-size: 28px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-photos {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .simple-slider {
+                height: 40vh;
+            }
+
+            .contact-form {
+                padding: 30px;
+            }
+
+            .contact-overlay {
+                padding: 20px;
+            }
+
+            .contact-detail {
+                padding: 10px;
+                margin-bottom: 15px;
+            }
+
+            .contact-detail i {
+                width: 35px;
+                height: 35px;
+                margin-right: 12px;
+                font-size: 16px;
+            }
+
+            /* Adaptation mobile pour les cercles surélevés */
+            .arc-item:nth-child(2),
+            .arc-item:nth-child(3) {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>DIST<span>AM</span></h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#about">Qui Sommes-Nous</a></li>
+                    <li><a href="#values">Nos Valeurs</a></li>
+                    <li><a href="#products">Nos Produits</a></li>
+                    <li><a href="#contact">Contactez-Nous</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="video-container">
+            <video autoplay muted loop>
+                <source src="video222.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+        </div>
+        <div class="hero-content">
+            <h1>Solutions Lumineuses Innovantes</h1>
+            <p>DISTAM transforme vos espaces avec des solutions d'éclairage modernes, efficaces et durables</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary pulse">Découvrir nos produits</a>
+                <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Qui Sommes-Nous Repensée -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Qui Sommes-Nous</h2>
+                <p>Découvrez l'histoire et la mission de DISTAM, votre partenaire en solutions lumineuses innovantes</p>
+            </div>
+            <div class="about-content">
+                <!-- Texte à gauche -->
+                <div class="about-text">
+                    <h3>Notre Histoire</h3>
+                    <p>Fondée en 2010, DISTAM s'est rapidement imposée comme un leader dans le domaine des solutions d'éclairage innovantes. Notre équipe d'experts passionnés travaille sans relâche pour développer des produits qui allient performance, design et durabilité.</p>
+                    <p>Nous croyons fermement que la lumière a le pouvoir de transformer les espaces, d'influencer les humeurs et d'améliorer la qualité de vie. C'est pourquoi nous nous engageons à créer des solutions qui répondent aux besoins spécifiques de chaque client.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Innovation Continue</h4>
+                                <p>R&D permanente</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Présence Internationale</h4>
+                                <p>+20 pays</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Équipe Expert</h4>
+                                <p>50+ spécialistes</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Reconnaissance</h4>
+                                <p>Prix d'excellence</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>Notre approche centrée sur l'innovation nous permet de rester à la pointe de la technologie tout en respectant notre engagement envers le développement durable.</p>
+                    <a href="#contact" class="btn btn-primary">En savoir plus</a>
+                </div>
+
+                <!-- Photos à droite -->
+                <div class="about-photos">
+                    <div class="photo-container">
+                        <img src="distam2.jpeg" alt="Innovation Technologique" class="photo-img">
+                        <div class="photo-overlay">
+                            <div class="photo-title">Innovation</div>
+                            <div class="photo-desc">Laboratoire R&D</div>
+                        </div>
+                    </div>
+                    <div class="photo-container">
+                        <img src="distam3.jpeg" alt="Design Élégant" class="photo-img">
+                        <div class="photo-overlay">
+                            <div class="photo-title">Design</div>
+                            <div class="photo-desc">Solutions esthétiques</div>
+                        </div>
+                    </div>
+                    <div class="photo-container">
+                        <img src="distam4.jpeg" alt="Production Qualité" class="photo-img">
+                        <div class="photo-overlay">
+                            <div class="photo-title">Qualité</div>
+                            <div class="photo-desc">Contrôle rigoureux</div>
+                        </div>
+                    </div>
+                    <div class="photo-container">
+                        <img src="distam5.jpeg" alt="Équipe Expert" class="photo-img">
+                        <div class="photo-overlay">
+                            <div class="photo-title">Expertise</div>
+                            <div class="photo-desc">Équipe spécialisée</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Nos Valeurs avec Cercles en Arc Futuristes -->
+    <section id="values" class="values">
+        <!-- Particules flottantes -->
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Valeurs & Partenaires</h2>
+                <p>Découvrez les principes qui nous guident et l'étendue de notre réseau de partenaires</p>
+            </div>
+
+            <!-- Cercles en Arc Élégants - MODIFIÉ -->
+            <div class="arcs-container">
+                <div class="arc-item">
+                    <div class="arc-wrapper">
+                        <div class="arc-circle">
+                            <div class="arc-bg" style="background: conic-gradient(var(--white) 0deg, var(--white) 270deg, transparent 270deg, transparent 360deg);"></div>
+                            <div class="arc-glow"></div>
+                        </div>
+                        <div class="arc-content">
+                            <div class="arc-number">250+</div>
+                            <div class="arc-label">Partenaires</div>
+                        </div>
+                    </div>
+                    <div class="arc-progress"></div>
+                    <div class="arc-connector"></div>
+                </div>
+                <div class="arc-item">
+                    <div class="arc-wrapper">
+                        <div class="arc-circle">
+                            <div class="arc-bg" style="background: conic-gradient(var(--white) 0deg, var(--white) 240deg, transparent 240deg, transparent 360deg);"></div>
+                            <div class="arc-glow"></div>
+                        </div>
+                        <div class="arc-content">
+                            <div class="arc-number">500+</div>
+                            <div class="arc-label">Projets</div>
+                        </div>
+                    </div>
+                    <div class="arc-progress"></div>
+                    <div class="arc-connector"></div>
+                </div>
+                <div class="arc-item">
+                    <div class="arc-wrapper">
+                        <div class="arc-circle">
+                            <div class="arc-bg" style="background: conic-gradient(var(--white) 0deg, var(--white) 300deg, transparent 300deg, transparent 360deg);"></div>
+                            <div class="arc-glow"></div>
+                        </div>
+                        <div class="arc-content">
+                            <div class="arc-number">13+</div>
+                            <div class="arc-label">Ans</div>
+                        </div>
+                    </div>
+                    <div class="arc-progress"></div>
+                    <div class="arc-connector"></div>
+                </div>
+                <div class="arc-item">
+                    <div class="arc-wrapper">
+                        <div class="arc-circle">
+                            <div class="arc-bg" style="background: conic-gradient(var(--white) 0deg, var(--white) 260deg, transparent 260deg, transparent 360deg);"></div>
+                            <div class="arc-glow"></div>
+                        </div>
+                        <div class="arc-content">
+                            <div class="arc-number">1000+</div>
+                            <div class="arc-label">Clients</div>
+                        </div>
+                    </div>
+                    <div class="arc-progress"></div>
+                </div>
+            </div>
+
+            <!-- Cartes des valeurs -->
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>Nous repoussons constamment les limites de la technologie pour créer des solutions d'éclairage avant-gardistes.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Durabilité</h3>
+                    <p>Nous nous engageons à développer des produits respectueux de l'environnement et économes en énergie.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaboration</h3>
+                    <p>Nous travaillons en étroite collaboration avec nos clients pour créer des solutions sur mesure.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <div class="value-icon-bg"></div>
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>Nous visons l'excellence dans chaque aspect de notre travail, de la conception au service client.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Défilement Simple - SANS ESPACE -->
+    <div class="simple-slider">
+        <div class="slider-container">
+            <div class="slide active">
+                <img src="distam4.jpeg" alt="Projet d'éclairage moderne">
+            </div>
+            <div class="slide">
+                <img src="distam6.jpeg" alt="Installation LED">
+            </div>
+            <div class="slide">
+                <img src="distam7.jpeg" alt="Éclairage intelligent">
+            </div>
+        </div>
+    </div>
+
+    <!-- Section Nos Produits avec fond -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Produits</h2>
+                <p>Découvrez notre gamme de solutions lumineuses innovantes pour tous vos besoins</p>
+            </div>
+            <div class="products-grid">
+                <!-- Produit 1 - Éclairage LED Intelligent -->
+                <div class="product-card">
+                    <div class="product-content">
+                        <div class="product-icon-container">
+                            <img src="bulbbbb.png" alt="LED Intelligent" class="product-icon">
+                        </div>
+                        <div class="product-text">
+                            <h3 class="product-title">Éclairage LED Intelligent</h3>
+                        </div>
+                    </div>
+                    <div class="product-image">
+                        <img src="distam2.jpeg" alt="Éclairage LED intelligent">
+                    </div>
+                    <div class="product-overlay">
+                        <h3 class="overlay-title">Éclairage LED Intelligent</h3>
+                        <button class="btn-view">Découvrir</button>
+                    </div>
+                </div>
+
+                <!-- Produit 2 - Luminaires Design -->
+                <div class="product-card">
+                    <div class="product-content">
+                        <div class="product-icon-container">
+                            <img src="bulbbbb.png" alt="Luminaires Design" class="product-icon">
+                        </div>
+                        <div class="product-text">
+                            <h3 class="product-title">Luminaires Design</h3>
+                        </div>
+                    </div>
+                    <div class="product-image">
+                        <img src="distam2.jpeg" alt="Luminaires design">
+                    </div>
+                    <div class="product-overlay">
+                        <h3 class="overlay-title">Luminaires Design</h3>
+                        <button class="btn-view">Découvrir</button>
+                    </div>
+                </div>
+
+                <!-- Produit 3 - Solutions Solaires -->
+                <div class="product-card">
+                    <div class="product-content">
+                        <div class="product-icon-container">
+                            <img src="bulbbbb.png" alt="Solutions Solaires" class="product-icon">
+                        </div>
+                        <div class="product-text">
+                            <h3 class="product-title">Solutions Solaires</h3>
+                        </div>
+                    </div>
+                    <div class="product-image">
+                        <img src="distam2.jpeg" alt="Solutions solaires">
+                    </div>
+                    <div class="product-overlay">
+                        <h3 class="overlay-title">Solutions Solaires</h3>
+                        <button class="btn-view">Découvrir</button>
+                    </div>
+                </div>
+
+                <!-- Produit 4 - Éclairage Domotique -->
+                <div class="product-card">
+                    <div class="product-content">
+                        <div class="product-icon-container">
+                            <img src="bulbbbb.png" alt="Éclairage Domotique" class="product-icon">
+                        </div>
+                        <div class="product-text">
+                            <h3 class="product-title">Éclairage Domotique</h3>
+                        </div>
+                    </div>
+                    <div class="product-image">
+                        <img src="distam2.jpeg" alt="Éclairage domotique">
+                    </div>
+                    <div class="product-overlay">
+                        <h3 class="overlay-title">Éclairage Domotique</h3>
+                        <button class="btn-view">Découvrir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact - VERSION SIMPLIFIÉE -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-Nous</h2>
+                <p>N'hésitez pas à nous contacter pour toute question ou demande de devis</p>
+            </div>
+            <div class="contact-container">
+                <!-- Partie gauche avec photo et informations superposées -->
+                <div class="contact-info">
+                    <div class="contact-image">
+                        <img src="distam2.jpeg" alt="Équipe DISTAM">
+                        <div class="contact-overlay">
+                            <h3>Nos Informations</h3>
+                            <div class="contact-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div class="contact-text">
+                                    <h4>Adresse</h4>
+                                    <p>123 Avenue de l'Innovation<br>75000 Paris, France</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-phone"></i>
+                                <div class="contact-text">
+                                    <h4>Téléphone</h4>
+                                    <p>+33 1 23 45 67 89</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-envelope"></i>
+                                <div class="contact-text">
+                                    <h4>Email</h4>
+                                    <p>contact@distam.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail">
+                                <i class="fas fa-clock"></i>
+                                <div class="contact-text">
+                                    <h4>Horaires d'ouverture</h4>
+                                    <p>Lun - Ven: 9h00 - 18h00<br>Samedi: 9h00 - 12h00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partie droite avec formulaire centré -->
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nom complet *</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Numéro de téléphone *</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Adresse email *</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Nom de l'entreprise</label>
+                                <input type="text" id="company" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" class="form-control" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - VERSION SIMPLIFIÉE -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">DIST<span>AM</span></div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 DISTAM. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            this.reset();
+        });
+
+        // Animation pour les boutons "Voir plus"
+        const viewButtons = document.querySelectorAll('.btn-view');
+        
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const productName = this.closest('.product-overlay').querySelector('.overlay-title').textContent;
+                alert(`Vous avez cliqué sur "${productName}". Cette fonctionnalité peut être connectée à une page détaillée du produit.`);
+            });
+        });
+
+        // Animation des cercles en arc au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Force le GPU acceleration
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.style.transform = 'translateZ(0)';
+            });
+
+            // Animation séquentielle des arcs
+            const arcItems = document.querySelectorAll('.arc-item');
+            arcItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+
+            // Animation des photos
+            const photos = document.querySelectorAll('.photo-container');
+            photos.forEach((photo, index) => {
+                setTimeout(() => {
+                    photo.style.opacity = '1';
+                    photo.style.transform = 'translateY(0)';
+                }, index * 150 + 500);
+            });
+        });
+
+        // Slider simple
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Changement automatique toutes les 5 secondes
+        setInterval(nextSlide, 5000);
+
+        // Initialisation
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
